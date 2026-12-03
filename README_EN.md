@@ -36,9 +36,9 @@ Non-technical office users of desktop AI Agents (WorkBuddy, Cursor, Trae, Claude
 
 **You do not need to hunt for hidden system folders yourself.** Pick the method that matches your network access (online supports both GitHub and the Gitee mirror) and paste the prompt below into your AI Agent.
 
-### Method 1: Offline / File-Transfer Installation (No GitHub Access)
+### Method 1: Local File Installation (Offline / File-Transfer)
 
-Use this when you received `workflow-asset-builder` as a folder or `.zip` archive via chat, cloud drive, or USB drive.
+Use this when you received the `workflow-asset-builder` folder or `.zip` archive.
 
 1. **Place the folder/archive somewhere easy to find** (on Windows, prefer a non-system drive such as `D:\Skills\` rather than leaving large folders on the C: Desktop).
 2. **Open your AI Agent**, drag the folder or archive into the chat (or paste its path), and send this prompt:

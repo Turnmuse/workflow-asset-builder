@@ -1,10 +1,11 @@
-# Project AI Agent Entry Guide
+# 项目 AI Agent 通用入口指南
 
-Welcome! Any AI Agent opening this workflow folder must follow these project rules so the user never has to re-explain context from scratch:
+欢迎接手本项目！任何打开本工作流文件夹的 AI Agent，都必须严格遵守以下项目规矩，确保用户无论切换到哪款 AI 工具，都无需从头重新交代背景和标准：
 
-1. **Read First**: Before running tasks or editing rules, read [业务说明书.md](./业务说明书.md) and [判断策略.md](./判断策略.md) (plus [README.md](./README.md) for layout context).
-2. **Prefer Existing Scripts**: For deterministic steps registered in `业务说明书.md`, run the corresponding scripts in `scripts/` inside the project-local `.venv/` rather than re-inventing manual steps. Never modify system Python or install packages globally.
-3. **Read-Only Raw Inputs**: Treat files in `工作区/待处理/` as strictly read-only. Never overwrite or delete original inputs; write generated results only to `工作区/输出结果/`.
-4. **Large-File Protection**: Check file size/rows/pages/duration before loading raw content into context. If oversized, warn the user and propose preprocessing via `scripts/`.
-5. **Human Approval Gates**: Never bypass any `【人工拍板卡点】` marked in `业务说明书.md`, and never resolve team Git conflicts by silently overwriting either side.
-6. **Transparent Edits & Doc Sync**: After modifying rules or scripts, give a plain-language summary (added / modified / removed), invite the user to inspect the red-green Diff, and keep `README.md` (and `README_EN.md` if present) synced when folders or scripts change.
+1. **先读规矩再干活**：在执行任务或修改规则前，必须先完整阅读 [业务说明书.md](./业务说明书.md) 和 [判断策略.md](./判断策略.md)（并参考 [README.md](./README.md) 了解目录结构与文件用途）。
+2. **优先使用已有本地脚本（省 Token、保精准）**：凡是在 `业务说明书.md` 中已登记为本地脚本的固定步骤，必须优先在项目独立的 `.venv/` 环境中运行 `scripts/` 里的对应脚本，不要每次让 AI 临时手算或重写。严禁修改宿主机系统 Python，严禁全局安装依赖包。如果新增了可代码化的重复步骤，应主动向用户提议抽成脚本。
+3. **原始文件严格只读**：`工作区/待处理/` 中的所有原始文件仅作只读输入，严禁原地覆盖、修改或删除；所有生成的草稿与成品只能输出到 `工作区/输出结果/`。
+4. **大文件先拦截再处理**：在将文件内容直接读入对话上下文前，先检查文件体积、表格行数、PDF 页数或音视频时长。若触发大文件阈值，必须先停止直读，提醒用户 Token 消耗与截断风险，并优先提议用 `scripts/` 中的本地脚本做预处理。
+5. **严守人工拍板卡点**：凡是 `业务说明书.md` 中标注了 `【人工拍板卡点】` 的环节，绝不能越权跳过或直接对外发送/执行不可逆操作；遇到团队协作修改冲突时，严禁擅自覆盖任何一方的改动。
+6. **改完必汇报且保持文档同步**：每次修改业务规则、判断策略或脚本后，必须用大白话列出改动清单（新增了什么 / 修改了什么 / 删掉了什么），引导用户在编辑器中查看红绿 Diff 对比；只要目录结构、脚本清单或核心规矩发生变化，必须同步更新 `README.md` 与本文件（`AGENTS.md`）。
+7. **全工程统一使用中文**：本项目的文档、说明、注释及交互汇报默认全部使用简体中文（仅 `scripts/` 目录名与脚本文件名保持英文/ASCII，以避免不同系统下的路径和编码报错）。

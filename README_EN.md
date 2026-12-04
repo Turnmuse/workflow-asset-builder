@@ -105,7 +105,17 @@ Use this when your machine can reach GitHub or Gitee:
 
 ---
 
-## 5. License (BSL 1.1)
+## 5. About the Author
+
+* **Author**: Li Wuyou (李无忧)
+* **Douyin (抖音)**: `li.wu.you`
+* **WeChat (微信)**: `lee_kitstar`
+
+Sharing practical insights on **product, technology, and hands-on AI workflows** — feel free to follow! If you have any **AI-related needs or custom workflow projects**, reach out anytime. You can also share real challenges you run into at work — the author regularly turns them into dedicated video walkthroughs.
+
+---
+
+## 6. License (BSL 1.1)
 
 This project is licensed under the **Business Source License 1.1 (BSL 1.1)** (see [LICENSE](./LICENSE) for full terms):
 

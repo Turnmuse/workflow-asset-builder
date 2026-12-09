@@ -71,10 +71,10 @@ Scaffold user projects **entirely in Simplified Chinese** by default (including 
 ```text
 <项目名称>/
 ├── README.md          # 中文小白说明书：目录地图、删改红绿灯表、大白话指挥卡片
-├── AGENTS.md          # 中文跨 AI 工具通用入口索引（换软件打开即继承全套规矩）
+├── AGENTS.md          # 中文跨 AI 工具通用入口索引（含智能 Git 主动巡检与防打扰提醒规矩）
 ├── 业务说明书.md       # 业务目标、红绿灯边界、输入输出规范、步骤与人工确认点
 ├── 判断策略.md         # 个人心法、好坏标准、异常处理与踩坑记录（独立解耦，可跨项目复用）
-├── scripts/           # 确定性本地脚本与依赖清单（保持 ASCII 路径，注释与提示均用中文）
+├── scripts/           # 确定性本地脚本（默认内置 git_guard.py 智能同步检查助手，路径 ASCII、注释中文）
 ├── 样本参考/           # 1~2 份已脱敏的标准示范文件
 ├── 工作区/             # 真实业务数据区（默认进 .gitignore，不传给团队仓库）
 │   ├── 待处理/         # 原始输入（严格只读）
@@ -89,3 +89,4 @@ Read templates from `resources/` only during project creation or maintenance:
 - Business spec: [resources/template-business-spec.md](./resources/template-business-spec.md)
 - Judgment rules: [resources/template-judgment-rules.md](./resources/template-judgment-rules.md)
 - Git ignore rules: [resources/template-gitignore.txt](./resources/template-gitignore.txt)
+- Proactive Git guard script: [resources/template-git-guard.py](./resources/template-git-guard.py)

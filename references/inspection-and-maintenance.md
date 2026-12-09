@@ -19,13 +19,14 @@ After editing any file in the workflow project (especially `业务说明书.md`,
 
 Recommend using a visual workbench (**VS Code**, **Cursor**, or **Trae**) — framed simply as a *"万能文件工作台 + 找茬放大镜"* rather than a programmer tool — and guide the user through checking the diff whenever non-trivial rules or scripts were modified:
 
-> **Plain-language guide to share with the user**:
-> 1. If local checkpoints (Git) are enabled in this project, click the **"源代码管理 / Source Control"** icon on the left sidebar of VS Code / Cursor / Trae.
-> 2. Click any modified file in the list to open the side-by-side comparison view:
->    - **Red lines (红色)** = content the AI removed.
->    - **Green lines (绿色)** = content the AI added.
-> 3. Glance through to confirm no important rules were accidentally wiped out.
-> 4. If it looks right, tell me **"没问题，帮我存个档"**; if something looks wrong, tell me **"改偏了，帮我退回上一个存档"**.
+> **Plain-language guide to share with the user (VS Code 三块速认)**:
+> 1. Click the **"源代码管理 / Source Control"** icon on the left sidebar of VS Code / Cursor / Trae. You only need to recognize 3 areas:
+>    - **存储库 (Repositories)**: Shows the project & branch; a `*` next to the branch name means there are unsaved changes.
+>    - **更改 (Changes — your daily review desk)**: Lists every file AI touched with a letter badge — **`M` 修改 / `U` 新增 / `D` 删除**. Click any file to view the side-by-side comparison: **红色 (Red)** = removed lines, **绿色 (Green)** = added lines.
+>    - **图表 (Graph)**: Full version history — useful to see who changed a rule or copy a **提交 ID** (e.g. `b92f484`) to ask AI to restore just one single file without touching others.
+> 2. After reviewing in **更改**:
+>    - Looks good → tell me **"没问题，帮我存个档"** (or **"存个档，传到云端"**).
+>    - One specific file went wrong → click **"放弃更改 (Discard Changes)"** on that file to revert only that file instantly, or tell me **"改偏了，帮我退回上一个存档"**.
 
 *(If the user does not have Git initialized yet, remind them you can initialize local-only snapshots anytime with zero account or internet needed.)*
 

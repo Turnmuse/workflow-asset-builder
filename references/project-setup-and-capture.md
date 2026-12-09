@@ -35,16 +35,18 @@ Load templates from `../resources/` and adapt them cleanly **in Simplified Chine
 3. `业务说明书.md` ← [../resources/template-business-spec.md](../resources/template-business-spec.md)
 4. `判断策略.md` ← [../resources/template-judgment-rules.md](../resources/template-judgment-rules.md)
 5. `.gitignore` ← [../resources/template-gitignore.txt](../resources/template-gitignore.txt)
-6. Create folders: `scripts/`, `样本参考/`, `工作区/待处理/.gitkeep`, `工作区/输出结果/.gitkeep`.
+6. `scripts/git_guard.py` ← [../resources/template-git-guard.py](../resources/template-git-guard.py) *(zero-dependency proactive Git check helper; stays silent until Git is initialized)*
+7. Create folders: `scripts/`, `样本参考/`, `工作区/待处理/.gitkeep`, `工作区/输出结果/.gitkeep`.
 
 *Path & language hygiene note*: Keep `scripts/` and `.venv/` folder/filenames strictly ASCII (`process_sales.py`) so Python/Windows tooling never fails on non-ASCII paths, while writing all docstrings, comments, progress logs, and documentation inside the project in Simplified Chinese.
 
 ### Step 5: Initial Local Checkpoint & Quick Tour
 1. Check if `git` is available locally. If yes, initialize a local repo (`git init`) and create the first local snapshot (`首次存档：初始化项目结构与业务规范`) following [team-git-translator.md](./team-git-translator.md) — **no remote account required**. If `git` is not installed, do not block setup; note that local snapshots can be enabled later if desired.
-2. Give the user a 3-line quick tour:
+2. Give the user a quick tour:
    - Put raw files in `工作区/待处理/`
    - Check results in `工作区/输出结果/`
    - Open `README.md` anytime for copy-pasteable AI prompts and the "safe to delete vs. do not delete" table.
+   - Let them know the project already has built-in smart Git sync rules (`AGENTS.md` + `scripts/git_guard.py`): once linked to a cloud repo (like Gitee/GitHub), any AI opening the project will automatically check for updates, pre-check conflicts before pulling, and gently remind them to save/sync uncommitted edits.
 
 ---
 
@@ -81,6 +83,6 @@ Load templates from `../resources/` and adapt them cleanly **in Simplified Chine
 
 ### Step 3: Refine, Scaffold & Hand Off
 1. Incorporate the user's corrections and missing details.
-2. Scaffold (or safely update) the standard **Chinese** project files from `resources/` (including Chinese `AGENTS.md`).
+2. Scaffold (or safely update) the standard **Chinese** project files from `resources/` (including Chinese `AGENTS.md` and `scripts/git_guard.py` from [../resources/template-git-guard.py](../resources/template-git-guard.py)).
 3. If repetitive/deterministic steps were identified and user approves, hand off script extraction and `.venv/` setup to [scriptification-and-runtime.md](./scriptification-and-runtime.md).
 4. Run change verification ([inspection-and-maintenance.md](./inspection-and-maintenance.md)) and create the initial local Git checkpoint.

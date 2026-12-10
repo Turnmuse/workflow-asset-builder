@@ -17,7 +17,7 @@ Core principle: **Rules belong in Markdown (`业务说明书.md` / `判断策略
 | **3. 文档批量转换、提取与模板填充** | PDF 拆分/合并/页数统计/文字与表格提取；Word/Markdown/HTML/PDF/TXT 互转；按固定模板批量生成合同、通知单、工资条、标准周报/Excel/PPT/HTML 报告 | 避免把几十页原文反复塞进对话上下文，且生成版式 100% 统一稳定 |
 | **4. 多媒体与图片批处理** | 图片批量压缩、裁剪、加水印、改分辨率/格式转换；音视频剪辑、转码、提取音轨、按时间切分、提取关键帧 | 极大减少多模态上传体积与 Token 消耗，AI 只需看关键帧或转写后的精简文本 |
 | **5. 固定规则的网页抓取、接口调用与流程自动化** | 抓取结构固定的网页数据、调用稳定的 HTTP API / 飞书 / 钉钉 / 企业微信 / 邮箱接口拉取或推送数据、浏览器固定路径点击/填表/下载报表（RPA 风格） | 固定路径跑脚本稳定且几乎零成本；仅当页面结构突变或需要理解非结构化内容时才由 AI 介入 |
-| **6. 精准校验、比对与正则提取/脱敏** | 两份表格或文档逐行差异比对（Diff）、正则表达式批量提取订单号/发票号/邮箱/链接、按规则自动脱敏手机号/身份证/银行卡、必填字段合规性检查 | 规则明确可穷举，代码零遗漏、零幻觉，防止 AI 看漏某一行 |
+| **6. 精准校验、比对、正则提取/脱敏与规则自动验收** | 两份表格或文档逐行差异比对（Diff）、正则表达式批量提取订单号/发票号/邮箱/链接、按规则自动脱敏手机号/身份证/银行卡、必填字段合规性检查、**以及针对 AI 容易遗漏的硬规范编写自动校验脚本（如 `scripts/check_rules.py`：检查输出格式、禁用词、frontmatter 与索引完整性）** | 规则明确可穷举，代码零遗漏、零幻觉；**不合规直接报错会逼 AI 自动回头读规范，比任何提示词都可靠** |
 | **7. 基于结构化数据的图表与看板生成** | 将清洗好的数据批量生成统一风格的柱状图、折线图、饼图、趋势图或本地 HTML 数据看板 | 数值与图形严格对应，每次样式一致、可一键重跑 |
 
 ### 1.2 AI 3 秒自检口诀（落盘前必须逐条过一遍）
@@ -88,4 +88,4 @@ Every script created in `scripts/` must work on a teammate's computer (Windows o
 3. **Explicit UTF-8 Encoding**: Always specify `encoding="utf-8"` (or `utf-8-sig` for CSVs opened in Windows Excel) when reading/writing text/CSV files.
 4. **Read-Only Inputs, Timestamped/Separate Outputs**: Read from `工作区/待处理/` and write to `工作区/输出结果/`. Never overwrite input files in place.
 5. **Dependency Manifest**: Maintain `scripts/requirements.txt` (pinned or minimum-safe versions) so any teammate's AI Agent can recreate `.venv/` in one step.
-6. **Document Every Script (Chinese Docstrings & Output)**: Write script header docstrings, key comments, and terminal progress/error messages in Simplified Chinese so Chinese office users can easily understand what the script is doing, and register its plain-language purpose & command in `业务说明书.md` and `README.md` (see [inspection-and-maintenance.md](./inspection-and-maintenance.md)).
+6. **Document Every Script (Chinese Docstrings & Output)**: Write script header docstrings, key comments, and terminal progress/error messages in Simplified Chinese so Chinese office users can easily understand what the script is doing, and register its plain-language purpose & command in `docs/guides/业务执行手册.md`, `llms.txt`, and `README.md` (see [inspection-and-maintenance.md](./inspection-and-maintenance.md)).

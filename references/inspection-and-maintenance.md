@@ -42,14 +42,26 @@ Run this check whenever adding files to `样本参考/` or before sharing/pushin
 
 ---
 
-## 4. Dynamic Sync of `README.md`, `README_EN.md` & `AGENTS.md`
+## 4. Dynamic Sync of Metadata, Indexes, Memory & Docs
 
-Documentation rot destroys cross-tool portability. Whenever **any** of the following events occurs:
-- A new folder or top-level document is added, renamed, or removed,
+Documentation and index rot is the #1 cause of *"AI stops following my rules"*. Whenever **any** of the following events occurs:
+- A new folder or document is added, renamed, or removed,
+- A rule is added, modified, or **deprecated**,
 - A new script is added to `scripts/` or a script's purpose changes,
-- A major workflow rule, input/output location, or human approval checkpoint changes,
+- A major workflow step, input/output location, or human approval checkpoint changes,
 
-the Agent **MUST** automatically update:
-1. **`README.md`** (and **`README_EN.md`** if present): Update the directory map / delete-safety table and scripts list so the user always knows what each file does and whether it is safe to delete.
-2. **`AGENTS.md`**: Verify the entry-point file list and quick rules still match actual filenames on disk.
-3. **Report the doc sync** in the same plain-language change summary.
+the Agent **MUST** automatically sync all affected control files:
+1. **Frontmatter `updated` date**: Update `updated: YYYY-MM-DD` in every modified `docs/**/*.md` file.
+2. **`llms.txt` & `docs/INDEX.md`**: Add/update/remove entries so no rule file becomes invisible to future Agents.
+3. **`.agents/memory.md`**: Whenever a rule is deprecated or replaced, explicitly log *"what old rule was retired, why, and what replaced it"* so AI never executes stale rules.
+4. **`README.md`** (and **`README_EN.md`** if present) & **`AGENTS.md`**: Keep the directory map, delete-safety table, scripts list, and `AGENTS.md` must-read checklist accurate (and keep `AGENTS.md` ≤ 300 lines).
+5. **Report the sync** in the same plain-language change summary.
+
+---
+
+## 5. Escalate Repeated Rule Violations to Automated Checks (让不合规直接报错)
+
+When a deterministic rule in `docs/rules/` is repeatedly forgotten or violated by AI (e.g., forbidden words, missing required fields, wrong filename pattern, invalid frontmatter, or broken index links):
+- Do **NOT** just add more `！！！非常重要！！！` bold text to prompts.
+- Propose adding a tiny automated validation script in `scripts/` (e.g., `scripts/check_rules.py`) or a pre-commit hook that exits non-zero with a clear Chinese error message pointing to the violated rule file.
+- Register that check in `AGENTS.md` ("有校验脚本先跑校验") — seeing a concrete error message forces any Agent to re-read the rule and fix the violation reliably.

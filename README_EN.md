@@ -21,7 +21,8 @@ Non-technical office users of desktop AI Agents (WorkBuddy, Cursor, Trae, Claude
 
 * **🎯 Task Triage & Risk Traffic Light**: Evaluates whether a workflow fits automation, breaks oversized tasks down, and enforces human approval checkpoints for yellow/red-light tasks (e.g., external communications or irreversible edits).
 * **🧠 Long-Chat Recovery Audit**: Before saving rules from a long conversation, the Agent audits for details lost to context compression and presents a structured confirmation sheet first.
-* **⚡ Rules vs. Scripts Separation**: Moves deterministic, repetitive tasks (web/app automation, Excel/CSV cleaning and merging, format conversion, resource compression/slicing) into `scripts/` for zero latency and huge token savings.
+* **🧩 Anti-Amnesia Context Architecture & Existing-Project Retrofit**: New projects follow industry-standard `AGENTS.md` (lean resident rules) + `llms.txt` / `docs/INDEX.md` (index navigation) + YAML `frontmatter` + `.agents/memory.md` (pitfalls & deprecated rules). For **existing projects**, performs an 8-dimension diagnosis and non-destructive retrofit without breaking fixed folder paths.
+* **⚡ Rules vs. Scripts Separation**: Moves deterministic, repetitive tasks (web/app automation, Excel/CSV cleaning and merging, format conversion, resource compression/slicing, automated rule validation) into `scripts/` for zero latency and huge token savings.
 * **🛡️ Built-in Safety Guardrails**:
   * **System Drive Space Protection**: Checks disk space before creating projects or runtimes so your system drive stays clean and unaffected.
   * **Zero-Pollution Runtime Isolation**: Never overwrites or modifies your computer's existing software environment.
@@ -92,6 +93,8 @@ Use this when your machine can reach GitHub or Gitee:
 
 ## 4. Quick-Start Prompts (Speak Naturally)
 
+* **Audit & optimize an existing project where AI ignores rules**:
+  `"I built this project casually before and AI keeps missing my rules. Use workflow-asset-builder to run a full diagnosis without moving my existing folders, and give me a non-destructive retrofit plan first."`
 * **Build a new workflow project**:
   `"Help me turn my weekly sales Excel cleanup and summary workflow into a portable Agent project following workflow-asset-builder."`
 * **Capture experience from a long chat**:

@@ -2,6 +2,8 @@
 
 Use this playbook when creating a new portable workflow project from scratch (**Mode A**) or rescuing/structuring hard-won rules from an ongoing long conversation (**Mode B**).
 
+*(If the user already has an existing project with fixed folders and wants to diagnose why AI isn't following rules and retrofit it non-destructively, switch to [existing-project-audit.md](./existing-project-audit.md) instead!)*
+
 ---
 
 ## Mode A: Greenfield Project Setup (从零新建项目)
@@ -28,15 +30,19 @@ Ask only what is missing, using plain business language with concrete examples:
 
 Wait for user confirmation ("可以，按这个建" or adjustments).
 
-### Step 4: Scaffold Using `resources/` Templates (All Chinese Default)
-Load templates from `../resources/` and adapt them cleanly **in Simplified Chinese** to the user's specific workflow:
-1. `AGENTS.md` ← [../resources/template-agents-entry.md](../resources/template-agents-entry.md) *(MUST be in Chinese!)*
-2. `README.md` ← [../resources/template-readme-zh.md](../resources/template-readme-zh.md) *(only add `README_EN.md` from `template-readme-en.md` if the user explicitly requested English)*
-3. `业务说明书.md` ← [../resources/template-business-spec.md](../resources/template-business-spec.md)
-4. `判断策略.md` ← [../resources/template-judgment-rules.md](../resources/template-judgment-rules.md)
-5. `.gitignore` ← [../resources/template-gitignore.txt](../resources/template-gitignore.txt)
-6. `scripts/git_guard.py` ← [../resources/template-git-guard.py](../resources/template-git-guard.py) *(zero-dependency proactive Git check helper; stays silent until Git is initialized)*
-7. Create folders: `scripts/`, `样本参考/`, `工作区/待处理/.gitkeep`, `工作区/输出结果/.gitkeep`.
+### Step 4: Scaffold Using `resources/` Templates (Industry-Standard Chinese Layout)
+Load templates from `../resources/` and adapt them cleanly **in Simplified Chinese** to the user's specific workflow (keep `AGENTS.md` ≤ 300 lines and ≤ 20 hard rules; ensure every `docs/**/*.md` has YAML `frontmatter` with `title`, `applies_to`, `priority`, `updated` and clean `##` headings):
+1. `AGENTS.md` ← [../resources/template-agents-entry.md](../resources/template-agents-entry.md) *(常驻入口：结构地图 + 硬规则 + 必读清单 + 智能 Git 守则)*
+2. `llms.txt` ← [../resources/template-llms.txt](../resources/template-llms.txt) *(全局文件索引：`路径｜一句话说明｜何时读`)*
+3. `README.md` ← [../resources/template-readme-zh.md](../resources/template-readme-zh.md) *(only add `README_EN.md` from `template-readme-en.md` if the user explicitly requested English)*
+4. `docs/INDEX.md` ← [../resources/template-docs-index.md](../resources/template-docs-index.md)
+5. `docs/rules/判断策略.md` ← [../resources/template-judgment-rules.md](../resources/template-judgment-rules.md) *(priority: must; authoritative when rules conflict)*
+6. `docs/guides/业务执行手册.md` ← [../resources/template-business-spec.md](../resources/template-business-spec.md) *(priority: must)*
+7. `docs/decisions/` *(create folder; add an ADR record whenever a non-obvious design/tool decision is made)*
+8. `.agents/memory.md` ← [../resources/template-memory.md](../resources/template-memory.md) *(长期记忆：用户偏好、历史踩坑、被否决方案与已废弃规则)*
+9. `.gitignore` ← [../resources/template-gitignore.txt](../resources/template-gitignore.txt)
+10. `scripts/git_guard.py` ← [../resources/template-git-guard.py](../resources/template-git-guard.py) *(zero-dependency proactive Git check helper; stays silent until Git is initialized)*
+11. Create folders: `scripts/`, `样本参考/`, `工作区/待处理/.gitkeep`, `工作区/输出结果/.gitkeep`.
 
 *Path & language hygiene note*: Keep `scripts/` and `.venv/` folder/filenames strictly ASCII (`process_sales.py`) so Python/Windows tooling never fails on non-ASCII paths, while writing all docstrings, comments, progress logs, and documentation inside the project in Simplified Chinese.
 
@@ -83,6 +89,6 @@ Load templates from `../resources/` and adapt them cleanly **in Simplified Chine
 
 ### Step 3: Refine, Scaffold & Hand Off
 1. Incorporate the user's corrections and missing details.
-2. Scaffold (or safely update) the standard **Chinese** project files from `resources/` (including Chinese `AGENTS.md` and `scripts/git_guard.py` from [../resources/template-git-guard.py](../resources/template-git-guard.py)).
+2. Scaffold (or safely update) the standard **Chinese** project files from `resources/` (`AGENTS.md`, `llms.txt`, `docs/INDEX.md`, `docs/rules/判断策略.md`, `docs/guides/业务执行手册.md`, `.agents/memory.md`, `README.md`, `.gitignore`, and `scripts/git_guard.py` from [../resources/template-git-guard.py](../resources/template-git-guard.py)). If capturing into an *already-existing* project with fixed folders, follow the non-destructive rules in [existing-project-audit.md](./existing-project-audit.md).
 3. If repetitive/deterministic steps were identified and user approves, hand off script extraction and `.venv/` setup to [scriptification-and-runtime.md](./scriptification-and-runtime.md).
 4. Run change verification ([inspection-and-maintenance.md](./inspection-and-maintenance.md)) and create the initial local Git checkpoint.

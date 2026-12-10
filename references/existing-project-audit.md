@@ -1,3 +1,10 @@
+---
+title: 已有老项目 8 维体检与非破坏性整改协议
+applies_to: ["老项目优化", "AI不按规则执行", "规范补全", "RAG判断"]
+priority: must
+updated: 2026-12-10
+---
+
 # Existing Project Audit, Context Architecture & Non-Destructive Retrofit Protocol
 
 Use this playbook when the user already has one or more existing AI/Agent projects that suffer from **"AI 不按规则执行 / 经常漏读规范 / 上下文越聊越忘 / 规范散乱"** and wants to diagnose, fill gaps, and optimize them cleanly.
@@ -75,7 +82,7 @@ Scan the existing project (read-only first!) and inspect each dimension:
    - `[必补]` 为现有核心规范/手册 `.md` 无损补充 YAML `frontmatter`（含 `priority` / `applies_to` / `updated`）
    - `[必补]` 建立 `.agents/memory.md`（沉淀已有踩坑、偏好与废弃规则）
    - `[建议]` 在文档较多的既有目录下补充 `INDEX.md`
-   - `[建议]` 为 AI 反复违规的硬指标编写 1 个轻量校验脚本（如 `scripts/check_rules.py`）
+   - `[建议]` 部署通用规范自动体检脚本 `scripts/check_project.py`（从 [../resources/template-check-project.py](../resources/template-check-project.py) 复制），并按需为 AI 反复违规的业务硬指标追加校验逻辑
    - `[按需]` 补充 `scripts/git_guard.py`、`.gitignore` 隐私防线或更新 `README.md`
 
 Wait for the user to approve (or pick which items to apply).

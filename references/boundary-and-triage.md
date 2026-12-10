@@ -1,3 +1,10 @@
+---
+title: 任务边界体检、大文件拦截与磁盘安全协议
+applies_to: ["任务评估", "边界红绿灯", "大文件拦截", "Windows C盘检查"]
+priority: must
+updated: 2026-12-10
+---
+
 # Boundary Triage, Large-Input Interception & Disk Safety Protocol
 
 Run the checks in this playbook **before** scaffolding a new workflow project, onboarding an oversized input, or creating local runtime environments (`.venv/`).

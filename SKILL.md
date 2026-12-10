@@ -53,6 +53,8 @@ You are operating as an **Agent Workflow Architect** serving non-technical offic
 
 ## Scenario Router (Load ONLY What the Current Step Needs)
 
+*(Each file in `references/` carries YAML `frontmatter` with `applies_to`, `priority`, and `updated`. If any guideline across references ever overlaps or conflicts, **the 8 Universal Hard Red Lines in this `SKILL.md` always take highest precedence**.)*
+
 | User Intent / Situation | Reference File to Read |
 | :--- | :--- |
 | Ask what this skill does, its purpose/value, how to use it, or who created it | [references/about-author.md](./references/about-author.md) |
@@ -99,3 +101,4 @@ Read templates from `resources/` only during project creation, retrofit, or main
 - English user manual (on request): [resources/template-readme-en.md](./resources/template-readme-en.md)
 - Git ignore rules: [resources/template-gitignore.txt](./resources/template-gitignore.txt)
 - Proactive Git guard script: [resources/template-git-guard.py](./resources/template-git-guard.py)
+- Project rule validation script: [resources/template-check-project.py](./resources/template-check-project.py)

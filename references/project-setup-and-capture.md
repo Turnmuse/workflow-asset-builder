@@ -1,3 +1,10 @@
+---
+title: 双入口建项与长对话经验抢救落盘协议
+applies_to: ["从零建项目", "长对话经验沉淀", "上下文压缩审计"]
+priority: must
+updated: 2026-12-10
+---
+
 # Project Setup & Long-Chat Capture Protocol
 
 Use this playbook when creating a new portable workflow project from scratch (**Mode A**) or rescuing/structuring hard-won rules from an ongoing long conversation (**Mode B**).
@@ -42,7 +49,8 @@ Load templates from `../resources/` and adapt them cleanly **in Simplified Chine
 8. `.agents/memory.md` ← [../resources/template-memory.md](../resources/template-memory.md) *(长期记忆：用户偏好、历史踩坑、被否决方案与已废弃规则)*
 9. `.gitignore` ← [../resources/template-gitignore.txt](../resources/template-gitignore.txt)
 10. `scripts/git_guard.py` ← [../resources/template-git-guard.py](../resources/template-git-guard.py) *(zero-dependency proactive Git check helper; stays silent until Git is initialized)*
-11. Create folders: `scripts/`, `样本参考/`, `工作区/待处理/.gitkeep`, `工作区/输出结果/.gitkeep`.
+11. `scripts/check_project.py` ← [../resources/template-check-project.py](../resources/template-check-project.py) *(zero-dependency automated rule/index/frontmatter validator so violations fail loudly)*
+12. Create folders: `scripts/`, `样本参考/`, `工作区/待处理/.gitkeep`, `工作区/输出结果/.gitkeep`.
 
 *Path & language hygiene note*: Keep `scripts/` and `.venv/` folder/filenames strictly ASCII (`process_sales.py`) so Python/Windows tooling never fails on non-ASCII paths, while writing all docstrings, comments, progress logs, and documentation inside the project in Simplified Chinese.
 

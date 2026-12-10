@@ -1,3 +1,10 @@
+---
+title: 零 Git 黑话协同、智能巡检与单文件恢复协议
+applies_to: ["本地存档", "跨设备同步", "团队协作", "冲突调解", "单文件恢复"]
+priority: must
+updated: 2026-12-10
+---
+
 # Plain-Language Solo Checkpoints, Proactive Git Guard & Team Git Translator
 
 **Golden Rule**: Non-technical office users must **NEVER** have to learn Git commands (`git pull`, `rebase`, `stash`, `HEAD`, `checkout`, `restore`) or resolve raw `<<<<<<<` conflict markers. You act as the silent Git operator underneath and the plain-language translator on top — and every project built by this Skill embeds these rules directly into `AGENTS.md` + `scripts/git_guard.py` so the user gets timely, automatic protection every day.

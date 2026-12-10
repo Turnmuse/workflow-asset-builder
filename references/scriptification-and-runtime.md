@@ -1,3 +1,10 @@
+---
+title: 可代码化判断清单与运行环境零污染隔离协议
+applies_to: ["省Token脚本化", "Python虚拟环境", "uv/venv隔离", "规则校验脚本"]
+priority: must
+updated: 2026-12-10
+---
+
 # Scriptification & Zero-Pollution Runtime Isolation Protocol
 
 Core principle: **Rules belong in Markdown (`业务说明书.md` / `判断策略.md`), deterministic mechanics belong in local scripts (`scripts/`).** Never make an AI re-invent the same file conversion, table merge, or compression logic on every run.

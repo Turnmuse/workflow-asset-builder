@@ -1,3 +1,10 @@
+---
+title: 修改验收、红绿对比引导、索引同步与自动校验协议
+applies_to: ["修改验收", "Diff对比", "样本脱敏", "索引维护", "规则校验脚本"]
+priority: must
+updated: 2026-12-10
+---
+
 # Edit Verification, Visual Diff Guidance & Maintenance Protocol
 
 Beginners cannot trust an AI that merely says *"Done!"* — AI models frequently claim an edit succeeded when it did not, or silently delete half of an existing rule file. Enforce this verification loop after **every** rule, template, or script edit.
